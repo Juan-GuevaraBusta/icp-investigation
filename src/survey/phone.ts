@@ -1039,6 +1039,11 @@ export function formatPhone(iso: string, local: string): string {
   return `${country.dial} ${digits}`;
 }
 
+/** Dos países comparten prefijo (p. ej. +1 EE. UU./Puerto Rico/Rep. Dominicana). */
+export function sameDial(a: string, b: string): boolean {
+  return BY_ISO.get(a)?.dial === BY_ISO.get(b)?.dial;
+}
+
 /** Reanuda desde borrador; por defecto Colombia si no hay coincidencia de prefijo. */
 export function parsePhone(value: string | undefined): { iso: string; local: string } {
   const raw = (value ?? '').trim();

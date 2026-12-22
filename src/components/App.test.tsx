@@ -134,6 +134,17 @@ describe('flujo completo', () => {
     expect(send.mock.calls[0][0].phone).toBe('+52 5512345678');
   });
 
+  it('con prefijo compartido (+1) respeta el país elegido al escribir', () => {
+    render(<App />);
+    click('Empezar');
+    const prefix = screen.getByRole<HTMLSelectElement>('combobox', { name: /Prefijo del país/ });
+    fireEvent.change(prefix, { target: { value: 'PR' } });
+    fireEvent.change(screen.getByRole('textbox', { name: /Teléfono o WhatsApp/ }), {
+      target: { value: '7875551234' },
+    });
+    expect(prefix.value).toBe('PR');
+  });
+
   it('tras Empezar el primer paso es contacto y admite avanzar vacío', () => {
     render(<App />);
     click('Empezar');

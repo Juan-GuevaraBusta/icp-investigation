@@ -5,6 +5,7 @@ import {
   parsePhone,
   PHONE_COUNTRIES,
   PHONE_COUNTRIES_REST,
+  sameDial,
 } from '../survey/phone';
 import type { Answers, ContactField, StepErrors } from '../survey/types';
 import { errorId } from './Field';
@@ -36,7 +37,8 @@ function PhoneField({
   const [local, setLocal] = useState(parsed.local);
 
   useEffect(() => {
-    setIso(parsed.iso);
+    // Con prefijo compartido (+1, +7…) se respeta el país que eligió la persona.
+    setIso((current) => (sameDial(current, parsed.iso) ? current : parsed.iso));
     setLocal(parsed.local);
   }, [parsed.iso, parsed.local]);
 
