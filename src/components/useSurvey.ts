@@ -59,7 +59,7 @@ export function useSurvey() {
     if (!navigator.onLine) return;
     setPhase('sending');
     try {
-      await sendSurvey(answers, { startedAt, hp: honeypot });
+      await sendSurvey(answers, { startedAt, hp: honeypot, isTest: new URLSearchParams(window.location.search).has('prueba') });
       clearDraft();
       setPhase('done');
     } catch (error) {

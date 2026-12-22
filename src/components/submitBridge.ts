@@ -4,6 +4,8 @@ export interface SubmitMeta {
   startedAt: number;
   /** Honeypot: una persona nunca lo rellena. */
   hp?: string;
+  /** Envío de prueba (?prueba=1): el export lo excluye. */
+  isTest?: boolean;
 }
 
 interface SubmitModule {
