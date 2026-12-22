@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { sendSurvey } from './submitBridge';
@@ -111,5 +111,20 @@ describe('flujo completo', () => {
     render(<App />);
     click('Continuar donde quedé');
     expect(screen.getByDisplayValue('Pan')).toBeTruthy();
+  });
+
+  it('sin conexión bloquea el envío y lo libera al volver la red', () => {
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    render(<App />);
+    context('b4_validacion');
+    click(/Ninguno actualmente/);
+    next();
+    const button = screen.getByRole<HTMLButtonElement>('button', { name: 'Enviar respuestas' });
+    expect(button.disabled).toBe(true);
+    expect(screen.getByRole('status').textContent).toMatch(/Sin conexión/);
+    online.mockReturnValue(true);
+    act(() => void window.dispatchEvent(new Event('online')));
+    expect(button.disabled).toBe(false);
+    online.mockRestore();
   });
 });
