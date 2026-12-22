@@ -1,6 +1,5 @@
 // Textos y opciones LITERALES de docs/encuesta.txt. No editar sin cambiar el documento.
 import { opt, other, select } from './options';
-import type { Question } from './types';
 
 export const T1 = select(
   'multi',
@@ -48,21 +47,11 @@ export const T3_DESTINO = select('single', 't3Destino', 'destino principal del g
   other('t3d_otros', 'otros (especificar)'),
 ]);
 
-export const T4: Question = {
-  id: 't4',
-  type: 'scale',
-  text: '¿Qué tanto está frenando actualmente este problema a tu negocio?',
-  help: 'Escala de 1 a 10: 1 = impacto mínimo; 10 = impide cumplir objetivos críticos.',
-  min: 1,
-  max: 10,
-};
-
 export const C1 = select(
   'single',
   'c1',
   'Si pudieras recibir ayuda externa para resolver tus principales problemas, ¿qué tipo de apoyo tendría mayor valor para ti?',
   [
-    opt('c1_capital', 'Acceso a capital o financiación'),
     opt('c1_mentorias', 'Mentorías y conocimientos especializados'),
     opt('c1_talento', 'Acceso a talento o socios estratégicos'),
     opt('c1_tecnologia', 'Herramientas tecnológicas y automatización'),

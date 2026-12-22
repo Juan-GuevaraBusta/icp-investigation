@@ -1,4 +1,4 @@
-# W12 · Quitar la escala T4 y la ayuda de B10 (Cursor composer-2.5)
+# W12 · Quitar la escala T4, la ayuda de B10 y la opción de capital en C1 (Cursor composer-2.5)
 
 Lee `docs/swarm/00-contrato.md` (commits pequeños + push a `feat/quitar-t4`, sin Co-Authored-By, nunca push a main).
 
@@ -8,5 +8,6 @@ Lee `docs/swarm/00-contrato.md` (commits pequeños + push a `feat/quitar-t4`, si
    - `src/survey/ficha.ts`: elimina `T4`. `validation.ts`: quita la validación de t4. `submission-schema.ts`, `submission.ts`, `types.ts`: quita `t4`.
    - `src/components/StepScreen.tsx`: el título de la ficha pasa de 'Qué has hecho y cuánto te frena' a 'Qué has hecho'.
    - Tests (`App.test.tsx` usa `radio(/^7$/)`, `logic.test.ts`, `submit.test.ts`, `schema.test.ts`): quita t4 y ajusta.
-3. NO toques `amplify/data/resource.ts` ni `scripts/export-csv.mjs` (ya hay respuestas guardadas con t4).
-4. `npx tsc -b`, `npx vitest run`, `npm run build` en verde. Reporte corto en `docs/swarm/W12-REPORTE.md`, commit y push.
+3. C1 (cierre): elimina la opción "Acceso a capital o financiación" de las opciones de C1 y ajusta tests que la usen.
+4. NO toques `amplify/data/resource.ts` ni `scripts/export-csv.mjs` (ya hay respuestas guardadas con t4).
+5. `npx tsc -b`, `npx vitest run`, `npm run build` en verde. Reporte corto en `docs/swarm/W12-REPORTE.md`, commit y push.

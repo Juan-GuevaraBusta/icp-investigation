@@ -28,7 +28,6 @@ const complete: Answers = {
       t2: 't2_si',
       t3Range: 't3_menos_100',
       t3Destino: 't3d_publicidad',
-      t4: 8,
     },
   },
 };

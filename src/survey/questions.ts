@@ -107,10 +107,7 @@ export const B10 = select(
     opt('b10_atencion', 'Atención al cliente y posventa'),
     other('b10_otra', 'Otra (especificar)'),
   ],
-  {
-    help: 'Selecciona hasta dos funciones. Si ejerces varias, elige las que ocupan más tiempo.',
-    maxSelections: 2,
-  },
+  { maxSelections: 2 },
 );
 
 export const CONTEXT_QUESTIONS: Question[] = [B1, B2, B3, B4, B5, B7, B10];

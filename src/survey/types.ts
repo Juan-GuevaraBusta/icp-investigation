@@ -60,7 +60,6 @@ export interface PainAnswers {
   t3Range?: string;
   t3Destino?: string;
   t3DestinoOther?: string;
-  t4?: number;
 }
 
 /** Respuestas en curso. Las de selección guardan el id de la opción. */

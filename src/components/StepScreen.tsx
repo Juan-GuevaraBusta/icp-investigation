@@ -29,7 +29,7 @@ function title(step: Step, pains: number): { eyebrow?: string; heading: string; 
       };
     default: return {
       eyebrow: `Dolor ${step.rank} de ${pains} · ${PAIN_BY_CODE[step.code].label}`,
-      heading: step.kind === 'deep' ? 'Qué está pasando' : 'Qué has hecho y cuánto te frena',
+      heading: step.kind === 'deep' ? 'Qué está pasando' : 'Qué has hecho',
     };
   }
 }
