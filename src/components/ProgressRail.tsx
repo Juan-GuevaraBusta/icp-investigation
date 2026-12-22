@@ -1,7 +1,7 @@
 import type { Step } from '../survey/types';
 
 const SECTIONS: { label: string; kinds: Step['kind'][] }[] = [
-  { label: 'Contexto', kinds: ['context'] },
+  { label: 'Contexto', kinds: ['contact', 'context'] },
   { label: 'Dolores', kinds: ['ranking'] },
   { label: 'Detalle', kinds: ['deep', 'ficha'] },
   { label: 'Cierre', kinds: ['closing'] },
