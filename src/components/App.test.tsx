@@ -21,8 +21,14 @@ const radio = (name: RegExp) => click(name, 'radio');
 const pick = (value: string) =>
   fireEvent.click(document.querySelector<HTMLInputElement>(`input[value="${value}"]`)!);
 
+function skipContact() {
+  expect(heading()).toBe('Tus datos');
+  next();
+}
+
 function context(stage: string) {
   click('Empezar');
+  skipContact();
   fireEvent.change(screen.getByRole('textbox', { name: /qué hace tu negocio/ }), { target: { value: 'Vendo pan' } });
   pick('b2_tradicional');
   pick('b3_comercio');
@@ -59,7 +65,7 @@ describe('flujo completo', () => {
     context('b4_validacion');
     expect(screen.queryByText(/Mi canal de adquisición/)).toBeNull();
     click(/No tengo evidencia suficiente/);
-    expect(screen.getByText('Paso 4 de 7')).toBeTruthy();
+    expect(screen.getByText('Paso 5 de 8')).toBeTruthy();
     next();
     expect(screen.getByText(/Dolor 1 de 1/)).toBeTruthy();
     pain('D01');
@@ -72,11 +78,11 @@ describe('flujo completo', () => {
   it('Expansión con tres dolores: respeta el orden y recalcula el total', () => {
     render(<App />);
     context('b4_expansion');
-    expect(screen.getByText('Paso 4 de 5')).toBeTruthy();
+    expect(screen.getByText('Paso 5 de 6')).toBeTruthy();
     click(/Mi negocio no tiene capacidad/);
     click(/Todo pasa por mí/);
     click(/Mis procesos internos/);
-    expect(screen.getByText('Paso 4 de 11')).toBeTruthy();
+    expect(screen.getByText('Paso 5 de 12')).toBeTruthy();
     next();
     expect(screen.getByText(/Dolor 1 de 3 · Mi negocio no tiene capacidad/)).toBeTruthy();
     pain('D10', true);
@@ -101,9 +107,19 @@ describe('flujo completo', () => {
     await screen.findByText(/quedó enviado/);
   });
 
+  it('tras Empezar el primer paso es contacto y admite avanzar vacío', () => {
+    render(<App />);
+    click('Empezar');
+    expect(heading()).toBe('Tus datos');
+    expect(screen.getByText(/Opcionales\. Nos sirven/)).toBeTruthy();
+    next();
+    expect(heading()).toBe('Tu negocio');
+  });
+
   it('no avanza con huecos y permite reanudar el borrador', () => {
     render(<App />);
     click('Empezar');
+    skipContact();
     next();
     expect(screen.getByText('Escribe una respuesta.')).toBeTruthy();
     fireEvent.change(screen.getByRole('textbox', { name: /qué hace tu negocio/ }), { target: { value: 'Pan' } });

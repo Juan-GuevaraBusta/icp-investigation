@@ -48,7 +48,7 @@ describe('condiciones', () => {
   it('B5 oculto en Validación', () => {
     expect(showB5('b4_validacion')).toBe(false);
     expect(showB5('b4_primeras_ventas')).toBe(true);
-    expect(buildSteps({ b4: 'b4_validacion' }).steps[1]).toMatchObject({ questionIds: ['b4', 'b6', 'b7'] });
+    expect(buildSteps({ b4: 'b4_validacion' }).steps[2]).toMatchObject({ questionIds: ['b4', 'b6', 'b7'] });
   });
 
   it('T3 solo con Sí', () => {
@@ -87,10 +87,10 @@ describe('ranking', () => {
 
 describe('pasos', () => {
   it.each<[PainCode[], number]>([
-    [[], 5],
-    [['D03'], 7],
-    [['D03', 'D06', 'D08'], 11],
-    [['D12'], 5],
+    [[], 6],
+    [['D03'], 8],
+    [['D03', 'D06', 'D08'], 12],
+    [['D12'], 6],
   ])('ranking %j → %i pasos', (ranking, total) => {
     const result = buildSteps({ b4: 'b4_expansion', ranking });
     expect(result.total).toBe(total);
@@ -100,7 +100,7 @@ describe('pasos', () => {
 });
 
 describe('validación', () => {
-  const [ctx1] = buildSteps({}).steps;
+  const ctx1 = buildSteps({}).steps.find((s) => s.kind === 'context')!;
 
   it('B1 requerido y ≤160', () => {
     expect(validateStep(ctx1!, {}).b1).toBeDefined();
@@ -111,8 +111,15 @@ describe('validación', () => {
     expect(validateStep(ctx1!, { b1: 'x', b2: 'b2_otro', b3: 'b3_salud' })).toEqual({ b2Other: 'Especifica tu respuesta.' });
   });
 
-  it('cierre y B0 opcionales', () => {
+  it('contacto y cierre opcionales', () => {
+    expect(validateStep({ id: 'contact', kind: 'contact' }, {})).toEqual({});
     expect(validateStep({ id: 'closing', kind: 'closing' }, {})).toEqual({});
+  });
+
+  it('correo inválido solo en contacto', () => {
+    const bad = { email: 'no-es-correo' };
+    expect(validateStep({ id: 'contact', kind: 'contact' }, bad).email).toBe('Escribe un correo válido.');
+    expect(validateStep({ id: 'closing', kind: 'closing' }, bad)).toEqual({});
   });
 
   it('un recorrido completo no tiene errores', () => {
