@@ -107,6 +107,44 @@ describe('flujo completo', () => {
     await screen.findByText(/quedó enviado/);
   });
 
+  it('prefijo México en contacto se envía con +52', async () => {
+    render(<App />);
+    click('Empezar');
+    fireEvent.change(screen.getByRole('combobox', { name: /Prefijo del país/ }), { target: { value: 'MX' } });
+    fireEvent.change(screen.getByRole('textbox', { name: /Teléfono o WhatsApp/ }), {
+      target: { value: '5512345678' },
+    });
+    next();
+    fireEvent.change(screen.getByRole('textbox', { name: /qué hace tu negocio/ }), { target: { value: 'Vendo pan' } });
+    pick('b2_tradicional');
+    pick('b3_comercio');
+    next();
+    pick('b4_validacion');
+    pick('b6_1_3_meses');
+    pick('b7_1');
+    next();
+    pick('b8_1_3');
+    pick('b9_cofundador');
+    pick('b10_ventas');
+    next();
+    click(/Ninguno actualmente/);
+    next();
+    click('Enviar respuestas');
+    await screen.findByText(/quedó enviado/);
+    expect(send.mock.calls[0][0].phone).toBe('+52 5512345678');
+  });
+
+  it('con prefijo compartido (+1) respeta el país elegido al escribir', () => {
+    render(<App />);
+    click('Empezar');
+    const prefix = screen.getByRole<HTMLSelectElement>('combobox', { name: /Prefijo del país/ });
+    fireEvent.change(prefix, { target: { value: 'PR' } });
+    fireEvent.change(screen.getByRole('textbox', { name: /Teléfono o WhatsApp/ }), {
+      target: { value: '7875551234' },
+    });
+    expect(prefix.value).toBe('PR');
+  });
+
   it('tras Empezar el primer paso es contacto y admite avanzar vacío', () => {
     render(<App />);
     click('Empezar');

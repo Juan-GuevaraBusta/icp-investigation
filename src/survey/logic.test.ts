@@ -122,6 +122,13 @@ describe('validación', () => {
     expect(validateStep({ id: 'closing', kind: 'closing' }, bad)).toEqual({});
   });
 
+  it('teléfono opcional: si hay valor, la parte local lleva entre 6 y 14 dígitos', () => {
+    const step = { id: 'contact', kind: 'contact' } as const;
+    expect(validateStep(step, { phone: '+57 3001234567' })).toEqual({});
+    expect(validateStep(step, { phone: '+57 12345' }).phone).toBe('Escribe un número válido.');
+    expect(validateStep(step, { phone: '+57 123456789012345' }).phone).toBe('Escribe un número válido.');
+  });
+
   it('un recorrido completo no tiene errores', () => {
     for (const step of buildSteps(complete).steps) expect(validateStep(step, complete)).toEqual({});
   });

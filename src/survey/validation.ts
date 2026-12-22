@@ -1,6 +1,7 @@
 import { B1, B10, CONTEXT_QUESTIONS, C1, PAIN_BY_CODE, T1, T3_DESTINO } from './schema';
 import { NONE, T1_NONE, activeRanking, showT3 } from './flow';
 import { blank, isOtherSelected } from './other';
+import { parsePhone } from './phone';
 import type { Answers, PainAnswers, Question, Step, StepErrors } from './types';
 
 const REQUIRED_SELECT = 'Selecciona una opción.';
@@ -94,6 +95,12 @@ export function validateStep(step: Step, answers: Answers): StepErrors {
     case 'contact':
       if (!blank(answers.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email!.trim())) {
         errors.email = 'Escribe un correo válido.';
+      }
+      if (!blank(answers.phone)) {
+        const localDigits = parsePhone(answers.phone).local.replace(/\D/g, '');
+        if (localDigits.length < 6 || localDigits.length > 14) {
+          errors.phone = 'Escribe un número válido.';
+        }
       }
       break;
 
