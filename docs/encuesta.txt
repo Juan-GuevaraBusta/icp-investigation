@@ -1,0 +1,142 @@
+Propuesta de encuesta: diagnóstico de dolores empresariales
+Documento para revisión y aprobación
+1. Objetivo y estructura
+Identificar qué frena a emprendedores de startups y empresas tradicionales, por qué ocurre y qué esfuerzos han realizado para resolverlo. La encuesta utiliza el principio MECE como criterio para distinguir los dolores según el recorrido del negocio y clasificar sus causas, sin asumir que los problemas no puedan coexistir.
+Muestra objetivo: 200–300 emprendedores. Duración objetivo: máximo cinco minutos, sujeta a validación mediante un piloto. El participante responde el contexto, ordena hasta tres dolores aplicables a su etapa, completa dos preguntas específicas por dolor y registra sus intentos de solución, inversión e impacto. No se abren nuevas rutas de diagnóstico a partir de las respuestas específicas.
+2. Background del emprendedor
+Preguntas de contexto. Selección única, salvo cuando se indique lo contrario.
+B0. Datos generales (opcionales)
+Campos breves de texto. Los datos de contacto son voluntarios y pueden recogerse al cierre para facilitar el seguimiento.
+Opciones: Nombre del emprendedor; Nombre del negocio; Ciudad y país; Correo electrónico; Teléfono o WhatsApp.
+B1. En una frase, ¿qué hace tu negocio? 
+Respuesta breve: qué ofrece y a quién se lo ofrece.
+B2. ¿Qué tipo de negocio estás construyendo?
+Opciones: Startup tecnológica: negocio diseñado para crecer de forma rápida y replicable, cuya propuesta central depende de tecnología propia o diferenciadora; Startup no tecnológica: negocio diseñado para crecer de forma rápida y replicable sin que la tecnología sea el núcleo de su propuesta; Empresa tradicional: organización orientada a operar y crecer de forma sostenida con un modelo comercial establecido; Negocio independiente: actividad que depende principalmente del trabajo personal de su propietario; Otro (especificar).
+B3. ¿En qué industria opera principalmente tu negocio?
+Seleccionar según el mercado al que sirve principalmente, no según el uso de tecnología.
+Opciones: Agropecuaria y alimentos primarios; Comercio y distribución; Manufactura e industria; Gastronomía y alojamiento; Servicios profesionales y empresariales; Educación; Salud y bienestar; Finanzas y seguros; Transporte y logística; Construcción e inmobiliario; Medios, entretenimiento y cultura; Información y comunicaciones; Otra (especificar).
+B4. ¿En qué etapa se encuentra tu negocio?
+Opciones: Validación: todavía no tengo ventas comerciales; Primeras ventas: ya he vendido, pero aún no tengo una demanda estable; Ventas establecidas: tengo ventas habituales o previsibles; Expansión: tengo ventas establecidas y estoy ampliando mercados, oferta o capacidad.
+B5. ¿Cuánto factura tu negocio en un mes promedio?
+Promedio de los últimos tres meses (o meses disponibles); equivalente en USD. Solo se muestra desde primeras ventas.
+Opciones: Menos de USD 500; USD 500 a menos de 2.000; USD 2.000 a menos de 10.000; USD 10.000 a menos de 50.000; USD 50.000 o más; Prefiero no responder.
+B6. ¿Cómo describirías la liquidez actual del negocio?
+Considerar efectivo y recursos líquidos disponibles para cubrir los gastos actuales, sin contar ventas futuras.
+Opciones: Aún no tengo gastos recurrentes; Puedo cubrir menos de un mes de gastos recurrentes; Puedo cubrir de uno a menos de tres meses; Puedo cubrir tres meses o más; Prefiero no responder.
+B7. ¿Cuántas personas trabajan de tiempo completo, incluyéndote si corresponde?
+Opciones: 0; 1; 2–5; 6–20; 21–50; Más de 50.
+B8. ¿Cuántos años de experiencia tienes como emprendedor?
+Opciones: Menos de 1 año; 1 a menos de 3 años; 3 a 5 años; Más de 5 años.
+B9. ¿Cuál es tu posición principal en este negocio?
+Opciones: Fundador y propietario único; Cofundador o socio activo; Propietario que adquirió o heredó el negocio; Directivo o gerente sin participación en la propiedad; Colaborador con responsabilidades de gestión; Otro (especificar).
+B10. ¿En qué funciones trabajas directamente la mayor parte de tu tiempo?
+Selecciona hasta dos funciones. Si ejerces varias, elige las que ocupan más tiempo.
+Opciones: Dirección, estrategia y planificación; Ventas y desarrollo comercial; Marketing y adquisición; Diseño, desarrollo de producto o tecnología; Producción, prestación del servicio y operaciones; Finanzas y administración; Gestión de personas y contratación; Atención al cliente y posventa; Otra (especificar).
+3. Pregunta principal: top 3 ordenado
+¿Cuáles son los principales problemas que están frenando tu negocio hoy?
+Selecciona hasta tres dolores y ordénalos: 1 = el que más te frena; 2 = el segundo; 3 = el tercero. Si solo tienes uno o dos, no es obligatorio completar los tres. «Ninguno actualmente» excluye las demás opciones. Mostrar solamente los dolores habilitados por la etapa; las condiciones de cada opción ayudan a evitar respuestas que no aplican.
+D01. No tengo evidencia suficiente de que exista demanda
+D02. Mi producto o servicio aún no está listo para vender
+D03. No consigo clientes fuera de mis contactos
+D04. Mi canal de adquisición ya funciona, pero no crece o es demasiado costoso
+D05. Me llegan interesados, pero no cierro ventas
+D06. Prueban mi producto o servicio, pero no pagan
+D07. Mis clientes compran, pero no vuelven ni permanecen
+D08. Todo pasa por mí: soy el cuello de botella
+D09. Mis procesos internos generan pérdidas de tiempo o recursos
+D10. Mi negocio no tiene capacidad para atender más clientes
+D11. Otro (especificar).
+D12. Ninguno actualmente.
+4. Preguntas de profundización por dolor
+Se muestran dos preguntas fijas de selección única por cada dolor elegido, en el orden de prioridad. La primera explora la causa principal; la segunda caracteriza el problema mediante evidencia, actividad, etapa del proceso o consecuencia observable. Añadir «Otro (especificar)» a todas las listas. No existen ramificaciones adicionales dentro de estos bloques.
+D01. No tengo evidencia suficiente de que exista demanda
+Etapas en las que se muestra: Validación; primeras ventas.
+1. ¿Por qué aún no tienes evidencia suficiente de demanda?
+Opciones: Todavía no he investigado a clientes reales; Me cuesta acceder al segmento de clientes adecuado; He recogido opiniones, pero no he probado la disposición a pagar; Las pruebas dan resultados contradictorios; He probado la oferta, pero la demanda observada es insuficiente; Otro (especificar).
+2. ¿Qué evidencia has obtenido hasta ahora?
+Opciones: Opiniones informales; Entrevistas o encuestas a potenciales clientes; Pruebas o prototipos con usuarios; Pedidos, reservas o pagos reales; Todavía no he hecho ninguna prueba; Otro (especificar).
+D02. Mi producto o servicio aún no está listo para vender
+Etapas en las que se muestra: Validación; primeras ventas.
+1. ¿Cuál es la principal razón por la que aún no puedes comercializar tu oferta?
+Opciones: Recursos económicos insuficientes; Capacidades técnicas o productivas insuficientes; Cambios frecuentes en lo que quiero ofrecer; Dependencia de proveedores o insumos; Requisitos legales o certificaciones pendientes; Prioridades o tiempo de desarrollo; Otro (especificar).
+2. ¿Qué parte concreta de la oferta falta para poder venderla?
+Opciones: Versión básica o prototipo funcional; Proceso de entrega o prestación del servicio; Pruebas de calidad o seguridad; Permisos o documentación; Condiciones comerciales (precio, alcance o entrega); Otro (especificar).
+D03. No consigo clientes fuera de mis contactos
+Etapas en las que se muestra: Validación; primeras ventas; ventas establecidas; expansión (si buscas clientes y aún no tienes un canal externo que funcione).
+1. ¿Cuál es la principal razón por la que dependes de tu red de contactos?
+Opciones: No tengo identificado dónde encontrar al cliente objetivo; No tengo un mensaje comercial que atraiga nuevos clientes; Mi oferta requiere confianza previa o referencias; He probado canales externos y no generaron clientes; He priorizado mi red y no he probado otros canales; Otro (especificar).
+2. ¿Qué canal empleas principalmente para generar nuevas oportunidades?
+Opciones: Contactos personales y profesionales; Referencias de clientes; Prospección directa a desconocidos; Contenido, publicidad o buscadores; Alianzas, eventos o intermediarios; Todavía no realizo acciones comerciales; Otro (especificar).
+D04. Mi canal de adquisición ya funciona, pero no crece o es demasiado costoso
+Etapas en las que se muestra: Primeras ventas; ventas establecidas; expansión (si ya tienes un canal externo que genera clientes).
+1. ¿Qué explica principalmente el bajo rendimiento de tu canal?
+Opciones: Audiencia limitada o saturada; Mensaje u oferta poco atractivos; Segmentación demasiado amplia o incorrecta; Costos crecientes del canal; Capacidad insuficiente para gestionar u optimizar el canal; Otro (especificar).
+2. ¿Qué indicador del canal se ha deteriorado o limita el crecimiento?
+Opciones: Cantidad de interesados; Costo por interesado; Proporción de interesados que cumplen el perfil objetivo; Costo por cliente adquirido; No contamos con mediciones del canal; Otro (especificar).
+D05. Me llegan interesados, pero no cierro ventas
+Etapas en las que se muestra: Primeras ventas; ventas establecidas; expansión (interesados que no han probado la oferta).
+1. ¿Cuál es la principal razón por la que los interesados no compran?
+Opciones: No tienen presupuesto suficiente; No perciben el valor de la oferta; No confían en el negocio; Prefieren una alternativa; El proceso comercial pierde continuidad; Otro (especificar).
+2. ¿En qué momento pierdes más oportunidades?
+Opciones: Primer contacto; Presentación de la oferta; Cotización o negociación; Seguimiento después de cotizar; Formalización o pago; No registramos las etapas comerciales; Otro (especificar).
+D06. Prueban mi producto o servicio, pero no pagan
+Etapas en las que se muestra: Validación; primeras ventas; ventas establecidas; expansión (solo si ofreces pruebas, demos o muestras).
+1. ¿Cuál es la principal razón por la que quienes lo prueban no pagan?
+Opciones: La prueba no demuestra suficiente valor; La alternativa gratuita cubre su necesidad; El precio supera su capacidad de pago; La oferta no resuelve su necesidad; Quien prueba no tiene autoridad para comprar; Otro (especificar).
+2. ¿Qué formato de prueba utilizan principalmente?
+Opciones: Muestra o demostración; Prueba gratuita por tiempo limitado; Versión gratuita con funciones limitadas; Piloto o servicio inicial sin costo; Prueba informal o manual; Otro (especificar).
+D07. Mis clientes compran, pero no vuelven ni permanecen
+Etapas en las que se muestra: Primeras ventas; ventas establecidas; expansión (solo si ya existen ocasiones de recompra o renovación).
+1. ¿Cuál es la principal razón por la que los clientes dejan de comprar?
+Opciones: No obtienen el resultado esperado; Encuentran una alternativa más atractiva; El precio deja de justificar el beneficio; Experimentan fallas de servicio o atención; La necesidad del cliente es puntual; Otro (especificar).
+2. ¿Cuándo ocurre principalmente la pérdida de clientes?
+Opciones: Después de la primera compra; Durante el uso o prestación del servicio; En el momento de renovar o recomprar; Después de una incidencia o reclamación; No tenemos registro de recompra o cancelación; Otro (especificar).
+D08. Todo pasa por mí: soy el cuello de botella
+Etapas en las que se muestra: Validación; primeras ventas; ventas establecidas; expansión.
+1. ¿Por qué el negocio depende tanto de ti?
+Opciones: La etapa actual no requiere incorporar a otras personas; El conocimiento crítico está exclusivamente en mí; Prefiero conservar el control de las decisiones; No tengo recursos para incorporar apoyo; No encuentro personas con las capacidades requeridas; Las responsabilidades y procesos no están definidos; Otro (especificar).
+2. ¿Qué actividad depende más de tu intervención directa?
+Opciones: Decisiones estratégicas y aprobaciones; Ventas y relaciones con clientes; Diseño o desarrollo de la oferta; Producción o prestación del servicio; Administración y finanzas; Coordinación de personas y operaciones; Otro (especificar).
+D09. Mis procesos internos generan pérdidas de tiempo o recursos
+Etapas en las que se muestra: Primeras ventas; ventas establecidas; expansión (problemas de eficiencia con la demanda actual).
+1. ¿Cuál es la causa principal de las ineficiencias actuales?
+Opciones: Tareas manuales y repetitivas; Errores y retrabajo por falta de estándares; Información dispersa o duplicada; Coordinación deficiente entre personas o áreas; Herramientas o equipos insuficientes; Otro (especificar).
+2. ¿En qué área se concentran las pérdidas?
+Opciones: Administración y finanzas; Ventas y atención al cliente; Producción o prestación del servicio; Inventario y logística; Gestión y coordinación del equipo; Otro (especificar).
+D10. Mi negocio no tiene capacidad para atender más clientes
+Etapas en las que se muestra: Ventas establecidas; expansión (capacidad adicional ante una demanda mayor).
+1. ¿Qué recurso limita principalmente tu capacidad de atender más demanda?
+Opciones: Capacidad de producción o prestación del servicio; Disponibilidad de personal capacitado; Infraestructura física o tecnológica; Inventario, proveedores o logística; Capital de trabajo para atender pedidos adicionales; Otro (especificar).
+2. ¿Qué consecuencia ya has observado ante aumentos de demanda?
+Opciones: He rechazado pedidos o clientes; Se han extendido los plazos de entrega; Ha disminuido la calidad del servicio; Han aumentado los costos o el esfuerzo por pedido; Todavía no se materializa; anticipo el límite; Otro (especificar).
+D11. Otro
+Disponible en cualquier etapa.
+1. ¿Qué situación específica está frenando tu negocio?
+Respuesta abierta breve.
+2. ¿Cuál consideras que es la principal causa?
+Respuesta abierta breve.
+D12. Ninguno actualmente
+Disponible en cualquier etapa. No activa preguntas de profundización ni la sección de dolores principales. Puede finalizar o responder el cierre opcional.
+5. Tus 3 dolores principales
+Repetir este bloque por cada dolor seleccionado, mostrando su nombre y posición en el ranking. Se busca registrar comportamiento real, no solo intenciones. Para acelerar el diligenciamiento puede utilizarse una ficha compacta por dolor.
+T1. En los últimos seis meses (o desde que inició tu negocio, si es más reciente), ¿qué has hecho para intentar resolver este problema?
+Selección múltiple. La primera opción es excluyente.
+Opciones: No he realizado ninguna acción; He intentado resolverlo personalmente o con mi equipo; He buscado información, asesoría o mentoría gratuita; He probado herramientas o soluciones; He contratado o pagado apoyo externo; Otra acción (especificar).
+T2. Durante ese mismo periodo, ¿has gastado dinero específicamente para resolver este problema?
+Opciones: Sí; No; Prefiero no responder.
+T3. ¿Cuánto gastaste en total y en qué?
+Solo si respondió «Sí» en T2. Equivalente en USD. Registrar también destino principal del gasto: personal propio o contratación; asesorías o formación; herramientas o software; publicidad o prospección; insumos, equipos o infraestructura; otros (especificar). Esta es una condición de visualización, no una nueva ruta diagnóstica.
+Opciones: Menos de USD 100; USD 100 a menos de 500; USD 500 a menos de 2.000; USD 2.000 a menos de 10.000; USD 10.000 o más; Prefiero no responder.
+T4. ¿Qué tanto está frenando actualmente este problema a tu negocio?
+Escala de 1 a 10: 1 = impacto mínimo; 10 = impide cumplir objetivos críticos.
+6. Pregunta de cierre (opcional)
+La medición de impacto ya se realiza por dolor. Se conserva únicamente la siguiente pregunta complementaria; no es indispensable para el objetivo principal de la encuesta.
+C1. Si pudieras recibir ayuda externa para resolver tus principales problemas, ¿qué tipo de apoyo tendría mayor valor para ti?
+Opciones: Acceso a capital o financiación; Mentorías y conocimientos especializados; Acceso a talento o socios estratégicos; Herramientas tecnológicas y automatización; Conexiones comerciales y acceso a clientes; Acompañamiento práctico en la ejecución; Otro (especificar); Ninguno.
+7. Consolidación de resultados y estrategia de seguimiento
+Analizar la frecuencia de aparición de cada dolor entre quienes eran elegibles para verlo, su posición en el ranking, impacto individual, acciones realizadas, proporción que gastó dinero y rangos/destinos de inversión. No tratar un dolor oculto por etapa como una respuesta negativa.
+Cruzar las causas con etapa, industria, facturación, liquidez, tamaño de equipo, experiencia, posición y funciones. Clasificar las causas en categorías comunes (información y mercado, conocimientos, recursos financieros, personas, procesos, infraestructura, acceso y factores externos), con un código principal predefinido por opción. Las causas son declaradas; las acciones y gastos también son autoinformados, no verificados.
+Priorizar entrevistas posteriores con casos de impacto alto, intentos previos y gasto realizado, así como casos que contrasten por etapa o rol. Una inversión previa demuestra esfuerzo realizado, no necesariamente disposición futura a pagar. Para evitar duplicidades, contabilizar gastos por dolor sin sumarlos como gasto empresarial total si una inversión atendió varios problemas.
+8. Alcance para aprobación
+Una pregunta de ranking; diez dolores operativos, ordenados desde validación hasta operación y expansión, más las opciones residuales; dos preguntas específicas por dolor; cuatro preguntas transversales por dolor, incluyendo el detalle de inversión únicamente cuando corresponda. Datos de contacto y cierre opcionales.
+La selección de hasta tres dolores hace que el número de preguntas varíe: hasta 29 ítems numerados obligatorios si seleccionan tres dolores y han gastado en los tres (T3 recoge dos datos), sin contar el contacto ni el cierre opcional. Para mantener la meta de cinco minutos, utilizar opciones cortas, fichas compactas y campos opcionales de contacto. Pilotear con emprendedores de distintas etapas y revisar el tiempo real; si supera cinco minutos, condensar la sección transversal o las variables de contexto antes del lanzamiento.
