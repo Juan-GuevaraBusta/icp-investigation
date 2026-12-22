@@ -35,11 +35,8 @@ function context(stage: string) {
   next();
   pick(stage);
   if (stage !== 'b4_validacion') pick('b5_500_2000');
-  pick('b6_1_3_meses');
   pick('b7_1');
   next();
-  pick('b8_1_3');
-  pick('b9_cofundador');
   pick('b10_ventas');
   next();
 }
@@ -139,11 +136,8 @@ describe('flujo completo', () => {
     pick('b3_comercio');
     next();
     pick('b4_validacion');
-    pick('b6_1_3_meses');
     pick('b7_1');
     next();
-    pick('b8_1_3');
-    pick('b9_cofundador');
     pick('b10_ventas');
     next();
     click(/Ninguno actualmente/);

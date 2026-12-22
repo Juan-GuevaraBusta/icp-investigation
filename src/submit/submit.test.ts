@@ -17,10 +17,7 @@ const complete: Answers = {
   b3: 'b3_comercio',
   b4: 'b4_primeras_ventas',
   b5: 'b5_menos_500',
-  b6: 'b6_1_3_meses',
   b7: 'b7_1',
-  b8: 'b8_1_3',
-  b9: 'b9_cofundador',
   b10: ['b10_ventas'],
   ranking: ['D01'],
   pains: {

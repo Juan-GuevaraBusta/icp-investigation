@@ -78,20 +78,6 @@ export const B5 = select(
   { help: 'Promedio de los últimos tres meses (o meses disponibles); equivalente en USD. Solo se muestra desde primeras ventas.' },
 );
 
-export const B6 = select(
-  'single',
-  'b6',
-  '¿Cómo describirías la liquidez actual del negocio?',
-  [
-    opt('b6_sin_gastos', 'Aún no tengo gastos recurrentes'),
-    opt('b6_menos_1_mes', 'Puedo cubrir menos de un mes de gastos recurrentes'),
-    opt('b6_1_3_meses', 'Puedo cubrir de uno a menos de tres meses'),
-    opt('b6_3_meses_mas', 'Puedo cubrir tres meses o más'),
-    opt('b6_no_responde', 'Prefiero no responder'),
-  ],
-  { help: 'Considerar efectivo y recursos líquidos disponibles para cubrir los gastos actuales, sin contar ventas futuras.' },
-);
-
 export const B7 = select(
   'single',
   'b7',
@@ -105,22 +91,6 @@ export const B7 = select(
     opt('b7_mas_50', 'Más de 50'),
   ],
 );
-
-export const B8 = select('single', 'b8', '¿Cuántos años de experiencia tienes como emprendedor?', [
-  opt('b8_menos_1', 'Menos de 1 año'),
-  opt('b8_1_3', '1 a menos de 3 años'),
-  opt('b8_3_5', '3 a 5 años'),
-  opt('b8_mas_5', 'Más de 5 años'),
-]);
-
-export const B9 = select('single', 'b9', '¿Cuál es tu posición principal en este negocio?', [
-  opt('b9_fundador_unico', 'Fundador y propietario único'),
-  opt('b9_cofundador', 'Cofundador o socio activo'),
-  opt('b9_adquirio', 'Propietario que adquirió o heredó el negocio'),
-  opt('b9_directivo', 'Directivo o gerente sin participación en la propiedad'),
-  opt('b9_colaborador', 'Colaborador con responsabilidades de gestión'),
-  other('b9_otro', 'Otro (especificar)'),
-]);
 
 export const B10 = select(
   'multi',
@@ -143,4 +113,4 @@ export const B10 = select(
   },
 );
 
-export const CONTEXT_QUESTIONS: Question[] = [B1, B2, B3, B4, B5, B6, B7, B8, B9, B10];
+export const CONTEXT_QUESTIONS: Question[] = [B1, B2, B3, B4, B5, B7, B10];

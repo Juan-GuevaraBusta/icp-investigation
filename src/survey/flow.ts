@@ -50,9 +50,9 @@ export function buildSteps(answers: Answers): { steps: Step[]; total: number } {
       id: 'context-2',
       kind: 'context',
       // B5 aparece en cuanto se elige una etapa con ventas.
-      questionIds: showB5(answers.b4) ? ['b4', 'b5', 'b6', 'b7'] : ['b4', 'b6', 'b7'],
+      questionIds: showB5(answers.b4) ? ['b4', 'b5', 'b7'] : ['b4', 'b7'],
     },
-    { id: 'context-3', kind: 'context', questionIds: ['b8', 'b9', 'b10'] },
+    { id: 'context-3', kind: 'context', questionIds: ['b10'] },
     { id: 'ranking', kind: 'ranking' },
   ];
   activeRanking(answers)

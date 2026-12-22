@@ -14,7 +14,6 @@ interface Props {
 const LAYOUT: Record<string, 'columns' | 'chips'> = {
   b3: 'columns',
   b7: 'chips',
-  b8: 'chips',
 };
 
 function TextQuestion({ q, value, error, onChange }: {
