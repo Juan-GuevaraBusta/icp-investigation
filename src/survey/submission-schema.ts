@@ -15,7 +15,6 @@ export const painSubmissionSchema = z.object({
   t3Range: optionalText,
   t3Destino: optionalText,
   t3DestinoOther: optionalText,
-  t4: z.number().int().min(1).max(10),
 });
 
 /** `pains` viaja como string: AppSync AWSJSON (a.json()) no acepta objetos. */

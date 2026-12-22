@@ -1,8 +1,7 @@
 import { showT3, toggleT1 } from '../survey/flow';
-import { T1, T2, T3_DESTINO, T3_RANGE, T4 } from '../survey/schema';
+import { T1, T2, T3_DESTINO, T3_RANGE } from '../survey/schema';
 import type { PainAnswers, PainCode, StepErrors } from '../survey/types';
 import { ChoiceList } from './ChoiceList';
-import { ScaleInput } from './ScaleInput';
 
 interface Props {
   code: PainCode;
@@ -59,13 +58,6 @@ export function FichaStep({ code, value, errors, update }: Props) {
           />
         </div>
       )}
-      <ScaleInput
-        name={`${code}-t4`}
-        question={T4}
-        value={value.t4}
-        error={errors.t4}
-        onChange={(t4) => update({ t4 })}
-      />
     </>
   );
 }

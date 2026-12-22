@@ -17,7 +17,6 @@ afterEach(cleanup);
 const click = (name: RegExp | string, role = 'button') => fireEvent.click(screen.getByRole(role, { name }));
 const next = () => click('Siguiente');
 const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
-const radio = (name: RegExp) => click(name, 'radio');
 const pick = (value: string) =>
   fireEvent.click(document.querySelector<HTMLInputElement>(`input[value="${value}"]`)!);
 
@@ -52,7 +51,6 @@ function pain(code: string, spent = false) {
     pick('t3_100_500');
     pick('t3d_herramientas');
   }
-  radio(/^7$/);
   next();
 }
 

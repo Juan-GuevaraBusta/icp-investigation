@@ -17,8 +17,8 @@ const complete: Answers = {
   b10: ['b10_ventas'],
   ranking: ['D01', 'D11'],
   pains: {
-    D01: { q1: 'd01_q1_1', q2: 'd01_q2_otro', q2Other: 'Lista de espera', t1: ['t1_equipo'], t2: 't2_si', t3Range: 't3_menos_100', t3Destino: 't3d_publicidad', t4: 8 },
-    D11: { q1: 'Permisos', q2: 'Trámites', t1: ['t1_ninguna'], t2: 't2_no', t3Range: 't3_menos_100', t4: 3 },
+    D01: { q1: 'd01_q1_1', q2: 'd01_q2_otro', q2Other: 'Lista de espera', t1: ['t1_equipo'], t2: 't2_si', t3Range: 't3_menos_100', t3Destino: 't3d_publicidad' },
+    D11: { q1: 'Permisos', q2: 'Trámites', t1: ['t1_ninguna'], t2: 't2_no', t3Range: 't3_menos_100' },
   },
 };
 
@@ -54,7 +54,7 @@ describe('condiciones', () => {
     expect(showT3('t2_no')).toBe(false);
     expect(showT3('t2_no_responde')).toBe(false);
     const step: Step = { id: 'ficha-D01', kind: 'ficha', code: 'D01', rank: 1 };
-    const base = { t1: ['t1_equipo'], t4: 5 };
+    const base = { t1: ['t1_equipo'] };
     expect(validateStep(step, { pains: { D01: { ...base, t2: 't2_no' } } })).toEqual({});
     expect(Object.keys(validateStep(step, { pains: { D01: { ...base, t2: 't2_si' } } }))).toEqual(['t3Range', 't3Destino']);
   });

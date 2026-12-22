@@ -34,7 +34,6 @@ export function toSubmission(answers: Answers, meta: SubmissionMeta = {}): Surve
         t3Range: spent ? a.t3Range : undefined,
         t3Destino: spent ? a.t3Destino : undefined,
         t3DestinoOther: spent ? otherFor(T3_DESTINO, a.t3Destino, a.t3DestinoOther) : undefined,
-        t4: a.t4,
       });
     });
 

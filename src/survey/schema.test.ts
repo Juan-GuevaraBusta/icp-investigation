@@ -2,12 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import doc from '../../docs/encuesta.txt?raw';
 import {
-  B0, C1, CONTEXT_QUESTIONS, PAINS, RANKING, T1, T2, T3_DESTINO, T3_RANGE, T4,
+  B0, C1, CONTEXT_QUESTIONS, PAINS, RANKING, T1, T2, T3_DESTINO, T3_RANGE,
 } from './schema';
 import type { Question } from './types';
 
 const deepQuestions = PAINS.flatMap((p) => [p.q1, p.q2]).filter((q): q is Question => !!q);
-const all: Question[] = [...CONTEXT_QUESTIONS, ...deepQuestions, T1, T2, T3_RANGE, T3_DESTINO, T4, C1];
+const all: Question[] = [...CONTEXT_QUESTIONS, ...deepQuestions, T1, T2, T3_RANGE, T3_DESTINO, C1];
 
 describe('schema', () => {
   it('toda lista de profundización tiene «Otro (especificar)»', () => {

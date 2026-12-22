@@ -86,9 +86,6 @@ export function validateStep(step: Step, answers: Answers): StepErrors {
           errors.t3DestinoOther = SPECIFY;
         }
       }
-      if (a.t4 === undefined || !Number.isInteger(a.t4) || a.t4 < 1 || a.t4 > 10) {
-        errors.t4 = 'Elige un valor de 1 a 10.';
-      }
       break;
     }
 
