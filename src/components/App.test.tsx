@@ -1,0 +1,115 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from '../App';
+import { sendSurvey } from './submitBridge';
+
+vi.mock('./submitBridge', () => ({ sendSurvey: vi.fn() }));
+const send = vi.mocked(sendSurvey);
+
+beforeEach(() => {
+  localStorage.clear();
+  send.mockReset().mockResolvedValue();
+  window.scrollTo = () => {};
+});
+afterEach(cleanup);
+
+const click = (name: RegExp | string, role = 'button') => fireEvent.click(screen.getByRole(role, { name }));
+const next = () => click('Siguiente');
+const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
+const radio = (name: RegExp) => click(name, 'radio');
+const pick = (value: string) =>
+  fireEvent.click(document.querySelector<HTMLInputElement>(`input[value="${value}"]`)!);
+
+function context(stage: string) {
+  click('Empezar');
+  fireEvent.change(screen.getByRole('textbox', { name: /qué hace tu negocio/ }), { target: { value: 'Vendo pan' } });
+  pick('b2_tradicional');
+  pick('b3_comercio');
+  next();
+  pick(stage);
+  if (stage !== 'b4_validacion') pick('b5_500_2000');
+  pick('b6_1_3_meses');
+  pick('b7_1');
+  next();
+  pick('b8_1_3');
+  pick('b9_cofundador');
+  pick('b10_ventas');
+  next();
+}
+
+function pain(code: string, spent = false) {
+  const low = code.toLowerCase();
+  pick(`${low}_q1_1`);
+  pick(`${low}_q2_1`);
+  next();
+  pick('t1_equipo');
+  pick(spent ? 't2_si' : 't2_no');
+  if (spent) {
+    pick('t3_100_500');
+    pick('t3d_herramientas');
+  }
+  radio(/^7$/);
+  next();
+}
+
+describe('flujo completo', () => {
+  it('Validación con un dolor: sin B5, envía y borra el borrador', async () => {
+    render(<App />);
+    context('b4_validacion');
+    expect(screen.queryByText(/Mi canal de adquisición/)).toBeNull();
+    click(/No tengo evidencia suficiente/);
+    expect(screen.getByText('Paso 4 de 7')).toBeTruthy();
+    next();
+    expect(screen.getByText(/Dolor 1 de 1/)).toBeTruthy();
+    pain('D01');
+    click('Enviar respuestas');
+    await screen.findByText(/quedó enviado/);
+    expect(send.mock.calls[0][0].ranking).toEqual(['D01']);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('Expansión con tres dolores: respeta el orden y recalcula el total', () => {
+    render(<App />);
+    context('b4_expansion');
+    expect(screen.getByText('Paso 4 de 5')).toBeTruthy();
+    click(/Mi negocio no tiene capacidad/);
+    click(/Todo pasa por mí/);
+    click(/Mis procesos internos/);
+    expect(screen.getByText('Paso 4 de 11')).toBeTruthy();
+    next();
+    expect(screen.getByText(/Dolor 1 de 3 · Mi negocio no tiene capacidad/)).toBeTruthy();
+    pain('D10', true);
+    expect(screen.getByText(/Dolor 2 de 3 · Todo pasa por mí/)).toBeTruthy();
+    pain('D08');
+    pain('D09');
+    expect(heading()).toBe('Cierre (opcional)');
+  });
+
+  it('D12 excluye el resto y salta al cierre; el error permite reintentar', async () => {
+    send.mockRejectedValueOnce(new Error('Fallo de red.'));
+    render(<App />);
+    context('b4_primeras_ventas');
+    click(/Todo pasa por mí/);
+    click(/Ninguno actualmente/);
+    expect(screen.getByRole('button', { name: /Todo pasa por mí/ }).getAttribute('aria-pressed')).toBe('false');
+    next();
+    expect(heading()).toBe('Cierre (opcional)');
+    click('Enviar respuestas');
+    await screen.findByText('Fallo de red.');
+    click('Reintentar');
+    await screen.findByText(/quedó enviado/);
+  });
+
+  it('no avanza con huecos y permite reanudar el borrador', () => {
+    render(<App />);
+    click('Empezar');
+    next();
+    expect(screen.getByText('Escribe una respuesta.')).toBeTruthy();
+    fireEvent.change(screen.getByRole('textbox', { name: /qué hace tu negocio/ }), { target: { value: 'Pan' } });
+    cleanup();
+    render(<App />);
+    click('Continuar donde quedé');
+    expect(screen.getByDisplayValue('Pan')).toBeTruthy();
+  });
+});
