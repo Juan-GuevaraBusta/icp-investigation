@@ -14,7 +14,7 @@ import type { useSurvey } from './useSurvey';
 const CONTEXT_TITLES: Record<string, string> = {
   'context-1': 'Tu negocio',
   'context-2': 'Etapa y recursos',
-  'context-3': 'Tu experiencia y tu rol',
+  'context-3': 'Tu rol',
 };
 
 function title(step: Step, pains: number): { eyebrow?: string; heading: string; subtitle?: string } {

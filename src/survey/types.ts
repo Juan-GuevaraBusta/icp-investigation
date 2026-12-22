@@ -77,11 +77,7 @@ export interface Answers {
   b3Other?: string;
   b4?: Stage;
   b5?: string;
-  b6?: string;
   b7?: string;
-  b8?: string;
-  b9?: string;
-  b9Other?: string;
   b10?: string[];
   b10Other?: string;
   /** Orden = prioridad (posición 0 = rank 1). ['D12'] = ninguno. */

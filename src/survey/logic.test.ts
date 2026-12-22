@@ -13,10 +13,7 @@ const complete: Answers = {
   b3: 'b3_comercio',
   b4: 'b4_primeras_ventas',
   b5: 'b5_menos_500',
-  b6: 'b6_1_3_meses',
   b7: 'b7_1',
-  b8: 'b8_1_3',
-  b9: 'b9_cofundador',
   b10: ['b10_ventas'],
   ranking: ['D01', 'D11'],
   pains: {
@@ -48,7 +45,8 @@ describe('condiciones', () => {
   it('B5 oculto en Validación', () => {
     expect(showB5('b4_validacion')).toBe(false);
     expect(showB5('b4_primeras_ventas')).toBe(true);
-    expect(buildSteps({ b4: 'b4_validacion' }).steps[2]).toMatchObject({ questionIds: ['b4', 'b6', 'b7'] });
+    expect(buildSteps({ b4: 'b4_validacion' }).steps[2]).toMatchObject({ questionIds: ['b4', 'b7'] });
+    expect(buildSteps({}).steps[3]).toMatchObject({ id: 'context-3', questionIds: ['b10'] });
   });
 
   it('T3 solo con Sí', () => {
