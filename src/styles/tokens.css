@@ -1,0 +1,95 @@
+/**
+ * 30X Brand Design Tokens
+ * Fuente: https://30x.com (ver docs/brand/30x-brand.md)
+ *
+ * Verificación de contraste WCAG AA (mínimo 4.5:1 texto normal, 3.0:1 texto grande):
+ * - #fafafa sobre #0a0a0a  -> 18.97:1 (PASS AA)
+ * - #ffffff sobre #141414  -> 18.42:1 (PASS AA)
+ * - #ffffff sobre #1c1c1c  -> 17.04:1 (PASS AA)
+ * - #a3a3a3 sobre #0a0a0a  ->  7.85:1 (PASS AA)
+ * - #a3a3a3 sobre #141414  ->  7.30:1 (PASS AA)
+ * - #000000 sobre #e9ff7b  -> 19.05:1 (PASS AA)
+ * - #000000 sobre #ebff6f  -> 19.07:1 (PASS AA)
+ * - #e9ff7b sobre #0a0a0a  -> 17.96:1 (PASS AA)
+ * - #000000 sobre #fafafa  -> 20.12:1 (PASS AA)
+ * - #171717 sobre #f7f5f2  -> 16.47:1 (PASS AA)
+ * - #525252 sobre #fafafa  ->  7.49:1 (PASS AA)
+ */
+
+:root {
+  /* === Colores de fondo y superficies (dark-first) === */
+  --color-bg-black: #000000;
+  --color-bg-canvas: #0a0a0a;
+  --color-bg-surface: #141414;
+  --color-bg-elevated: #1c1c1c;
+  --color-bg-hover: #262626;
+
+  /* === Superficies claras (contraste / editorial) === */
+  --color-bg-light: #fafafa;
+  --color-bg-warm: #f7f5f2;
+  --color-bg-white: #ffffff;
+
+  /* === Texto === */
+  --color-text-primary: #fafafa;
+  --color-text-strong: #ffffff;
+  --color-text-muted: #a3a3a3;
+  --color-text-subtle: #737373;
+  --color-text-on-accent: #000000;
+  --color-text-on-light: #171717;
+  --color-text-on-light-muted: #525252;
+
+  /* === Acento de marca 30X === */
+  --color-accent: #e9ff7b;
+  --color-accent-bright: #ebff6f;
+  --color-accent-hover: #efff8f;
+  --color-accent-muted: #d9db6d;
+  --color-accent-tint: rgba(233, 255, 123, 0.12);
+
+  /* === Bordes === */
+  --color-border-subtle: #222222;
+  --color-border-default: #262626;
+  --color-border-strong: #404040;
+  --color-border-light: #e5e5e5;
+  --color-border-accent: rgba(233, 255, 123, 0.45);
+
+  /* === Semánticos === */
+  --color-success: #1d895a; /* token existente en 30x.com; uso en validación inferido */
+  --color-warning: #ffcc6e; /* token existente en 30x.com; uso en validación inferido */
+  --color-info: #0080ff;    /* token existente en 30x.com */
+  --color-error: #ff5c5c;   /* inferido para contraste AA sobre #0a0a0a y #141414 */
+
+  /* === Tipografía (Google Fonts libres equivalentes a Inter Display / Inter Variable) === */
+  --font-display: 'Inter Tight', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --tracking-display: -0.04em;
+  --tracking-body: -0.01em;
+
+  /* === Radios === */
+  --radius-sm: 6px;    /* fallback squircle observado (calc(8px * 0.752)) */
+  --radius-md: 8px;    /* botones CTA 30X */
+  --radius-lg: 12px;   /* tarjetas estándar */
+  --radius-xl: 18px;   /* contenedores / modales */
+  --radius-pill: 9999px;
+
+  /* === Espaciado (escala base 4px) === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* === Sombras === */
+  --shadow-card: 0 1px 22px rgba(0, 0, 0, 0.05);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45); /* inferido para profundidad en dark mode */
+  --shadow-accent-glow: 0 30px 90px -40px rgba(233, 255, 123, 0.35);
+
+  /* === Motion === */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+}
