@@ -279,6 +279,15 @@ textarea.input { resize: vertical; }
   cursor: pointer;
 }
 .button:hover { background: var(--color-accent-hover); }
+.button--pending {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transition: opacity 200ms ease;
+}
+.button--pending:hover { background: var(--color-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .button--pending { transition: none; }
+}
 .button:disabled { opacity: 0.5; cursor: default; }
 .actions .button[type='submit'] { flex: 1; max-width: 280px; }
 .button--ghost {
