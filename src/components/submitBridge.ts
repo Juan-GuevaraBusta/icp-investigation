@@ -1,3 +1,4 @@
+import { submitSurvey } from '../submit/submit';
 import type { Answers } from '../survey/types';
 
 export interface SubmitMeta {
@@ -8,12 +9,8 @@ export interface SubmitMeta {
   isTest?: boolean;
 }
 
-interface SubmitModule {
-  submitSurvey(answers: Answers, meta: SubmitMeta): Promise<{ id: string }>;
-}
-
+// Import estático a propósito: con un chunk aparte, quien tenga la página
+// abierta durante un deploy pide un archivo que ya no existe y el envío falla.
 export async function sendSurvey(answers: Answers, meta: SubmitMeta): Promise<void> {
-  // Import dinámico: el SDK de Amplify se carga solo al enviar.
-  const { submitSurvey }: SubmitModule = await import('../submit/submit');
   await submitSurvey(answers, meta);
 }
