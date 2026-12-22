@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { B0 } from '../survey/schema';
 import {
+  countryByIso,
   formatPhone,
   parsePhone,
   PHONE_COUNTRIES,
@@ -48,15 +49,32 @@ function PhoneField({
     update({ phone: formatPhone(nextIso, nextLocal) });
   };
 
+  const country = countryByIso(iso) ?? PHONE_COUNTRIES[0];
+  const prefixAria = `Prefijo del país: ${country.name} ${country.dial}`;
+
   return (
     <div className="contact">
       <span id="phone-field-label">Teléfono o WhatsApp</span>
       <div className="phone-row">
         <label className="phone-prefix">
           <span className="sr-only">Prefijo del país</span>
+          <span className="phone-prefix__face" aria-hidden="true">
+            <span className="phone-prefix__dial">{country.dial}</span>
+            <svg className="phone-prefix__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M4 6l4 4 4-4"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
           <select
-            className="input phone-prefix__select"
+            className="phone-prefix__select"
             value={iso}
+            title={prefixAria}
+            aria-label={prefixAria}
             aria-invalid={errors.phone ? true : undefined}
             onChange={(e) => patch(e.target.value, local)}
           >

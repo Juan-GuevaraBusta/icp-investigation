@@ -107,6 +107,13 @@ describe('flujo completo', () => {
     await screen.findByText(/quedó enviado/);
   });
 
+  it('en contacto el prefijo cerrado muestra solo el dial (+52 México)', () => {
+    render(<App />);
+    click('Empezar');
+    fireEvent.change(screen.getByRole('combobox', { name: /Prefijo del país/ }), { target: { value: 'MX' } });
+    expect(document.querySelector('.phone-prefix__dial')?.textContent).toBe('+52');
+  });
+
   it('prefijo México en contacto se envía con +52', async () => {
     render(<App />);
     click('Empezar');
