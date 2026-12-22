@@ -18,7 +18,11 @@ const aws = (args) =>
   });
 
 const list = JSON.parse(aws(['dynamodb', 'list-tables']));
-const table = (list.TableNames ?? []).find((n) => /^SurveyResponse-/.test(n));
+// Producción por defecto: la tabla del sandbox se elige con --tabla=<nombre>.
+const PROD_TABLE = 'SurveyResponse-6ord4lffxfhv3htaierdk2odte-NONE';
+const tablaArg = process.argv.find((a) => a.startsWith('--tabla='))?.slice('--tabla='.length);
+const wanted = tablaArg ?? PROD_TABLE;
+const table = (list.TableNames ?? []).find((n) => n === wanted);
 if (!table) {
   console.error('No se encontró ninguna tabla SurveyResponse-* en', REGION);
   process.exit(1);
