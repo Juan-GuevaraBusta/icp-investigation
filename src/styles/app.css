@@ -214,13 +214,47 @@ textarea.input { resize: vertical; }
 .contact > span:first-child { display: block; margin-bottom: var(--space-1); font-size: 14px; }
 .contact .error { display: block; }
 .phone-row { display: flex; gap: var(--space-2); align-items: stretch; }
-.phone-prefix { flex: 0 1 auto; min-width: 0; max-width: 52%; }
-.phone-prefix__select {
-  width: 100%;
-  padding-right: var(--space-6);
-  text-overflow: ellipsis;
+.phone-prefix {
+  position: relative;
+  flex: 0 0 6rem;
+  width: 6rem;
 }
-.phone-row__number { flex: 1 1 8rem; min-width: 0; }
+.phone-prefix__face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-3);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.phone-prefix__dial { font-weight: 600; }
+.phone-prefix__chevron {
+  flex: none;
+  color: var(--color-text-muted);
+}
+.phone-prefix__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.phone-prefix:focus-within .phone-prefix__face {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.phone-prefix:has(.phone-prefix__select[aria-invalid='true']) .phone-prefix__face {
+  border-color: var(--color-error);
+}
+.phone-row__number { flex: 1; min-width: 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* Acciones */
