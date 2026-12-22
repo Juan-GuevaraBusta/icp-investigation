@@ -186,6 +186,34 @@ describe('flujo completo', () => {
     expect(screen.getByDisplayValue('Pan')).toBeTruthy();
   });
 
+  it('en "Tu negocio" vacío Siguiente está aria-disabled hasta B1, B2 y B3', () => {
+    render(<App />);
+    click('Empezar');
+    skipContact();
+    const siguiente = screen.getByRole('button', { name: 'Siguiente' });
+    expect(siguiente.getAttribute('aria-disabled')).toBe('true');
+    fireEvent.change(screen.getByRole('textbox', { name: /qué hace tu negocio/ }), { target: { value: 'Vendo pan' } });
+    pick('b2_tradicional');
+    pick('b3_comercio');
+    expect(siguiente.getAttribute('aria-disabled')).toBeNull();
+  });
+
+  it('en "Tus datos" Siguiente está activo desde el inicio', () => {
+    render(<App />);
+    click('Empezar');
+    expect(heading()).toBe('Tus datos');
+    expect(screen.getByRole('button', { name: 'Siguiente' }).getAttribute('aria-disabled')).toBeNull();
+  });
+
+  it('en cierre Enviar respuestas está activo sin responder C1', () => {
+    render(<App />);
+    context('b4_validacion');
+    click(/Ninguno actualmente/);
+    next();
+    expect(heading()).toBe('Cierre');
+    expect(screen.getByRole('button', { name: 'Enviar respuestas' }).getAttribute('aria-disabled')).toBeNull();
+  });
+
   it('sin conexión bloquea el envío y lo libera al volver la red', () => {
     const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     render(<App />);

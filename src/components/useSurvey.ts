@@ -22,6 +22,7 @@ export function useSurvey() {
   const index = Math.max(0, steps.findIndex((s) => s.id === stepId));
   const step = steps[index];
   const errors = attempt ? validateStep(step, answers) : {};
+  const complete = Object.keys(validateStep(step, answers)).length === 0;
 
   useEffect(() => {
     if (phase === 'form') saveDraft({ answers, stepId: step.id, startedAt });
@@ -69,7 +70,7 @@ export function useSurvey() {
   };
 
   return {
-    phase, answers, steps, index, step, errors, direction, attempt, sendError, honeypot,
+    phase, answers, steps, index, step, errors, complete, direction, attempt, sendError, honeypot,
     setHoneypot, update, updatePain,
     canResume: saved !== null,
     start() {

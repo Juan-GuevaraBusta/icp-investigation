@@ -35,7 +35,7 @@ function title(step: Step, pains: number): { eyebrow?: string; heading: string; 
 }
 
 export function StepScreen({ survey }: { survey: ReturnType<typeof useSurvey> }) {
-  const { step, steps, index, answers, errors, attempt, update, updatePain, sendError } = survey;
+  const { step, steps, index, answers, errors, complete, attempt, update, updatePain, sendError } = survey;
   const online = useOnline();
   const sending = survey.phase === 'sending';
   const last = step.kind === 'closing';
@@ -112,7 +112,12 @@ export function StepScreen({ survey }: { survey: ReturnType<typeof useSurvey> })
                 Atrás
               </button>
             )}
-            <button type="submit" className="button" disabled={sending || (last && !online)}>
+            <button
+              type="submit"
+              className={`button${complete ? '' : ' button--pending'}`}
+              aria-disabled={complete ? undefined : true}
+              disabled={sending || (last && !online)}
+            >
               {sending ? 'Enviando…' : !last ? 'Siguiente' : sendError ? 'Reintentar' : 'Enviar respuestas'}
             </button>
           </div>
