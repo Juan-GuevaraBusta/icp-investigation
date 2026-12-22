@@ -11,7 +11,7 @@ export function useSurvey() {
   const [saved] = useState(loadDraft);
   const [phase, setPhase] = useState<Phase>('intro');
   const [answers, setAnswers] = useState<Answers>({});
-  const [stepId, setStepId] = useState('context-1');
+  const [stepId, setStepId] = useState('contact');
   const [startedAt, setStartedAt] = useState(0);
   const [direction, setDirection] = useState<'forward' | 'back'>('forward');
   const [attempt, setAttempt] = useState(0);
@@ -74,6 +74,8 @@ export function useSurvey() {
     canResume: saved !== null,
     start() {
       clearDraft();
+      setAnswers({});
+      setStepId('contact');
       setStartedAt(Date.now());
       setPhase('form');
     },

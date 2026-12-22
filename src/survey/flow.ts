@@ -44,6 +44,7 @@ export function activeRanking(answers: Answers): PainCode[] {
 
 export function buildSteps(answers: Answers): { steps: Step[]; total: number } {
   const steps: Step[] = [
+    { id: 'contact', kind: 'contact' },
     { id: 'context-1', kind: 'context', questionIds: ['b1', 'b2', 'b3'] },
     {
       id: 'context-2',

@@ -92,6 +92,7 @@ export interface Answers {
 }
 
 export type Step =
+  | { id: string; kind: 'contact' }
   | { id: string; kind: 'context'; questionIds: string[] }
   | { id: string; kind: 'ranking' }
   | { id: string; kind: 'deep'; code: PainCode; rank: number }

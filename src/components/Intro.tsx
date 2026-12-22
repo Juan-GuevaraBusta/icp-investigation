@@ -14,7 +14,7 @@ export function Intro({ canResume, onStart, onResume }: Props) {
       </p>
       <ul className="facts">
         <li>Toma unos 5 minutos.</li>
-        <li>Los datos de contacto son opcionales y se piden al final.</li>
+        <li>Primero te pedimos tus datos de contacto (opcionales).</li>
         <li>Tu avance se guarda en este dispositivo hasta que envíes.</li>
       </ul>
       <div className="screen__actions">

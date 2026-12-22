@@ -91,11 +91,13 @@ export function validateStep(step: Step, answers: Answers): StepErrors {
       break;
     }
 
-    case 'closing':
-      // Todo opcional; solo se revisa formato.
+    case 'contact':
       if (!blank(answers.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(answers.email!.trim())) {
         errors.email = 'Escribe un correo válido.';
       }
+      break;
+
+    case 'closing':
       if (answers.c1 && isOtherSelected(C1, answers.c1) && blank(answers.c1Other)) {
         errors.c1Other = SPECIFY;
       }

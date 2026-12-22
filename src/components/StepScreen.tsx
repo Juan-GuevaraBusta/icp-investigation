@@ -2,6 +2,7 @@ import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
 import { PAIN_BY_CODE, RANKING } from '../survey/schema';
 import type { Step } from '../survey/types';
 import { ClosingStep } from './ClosingStep';
+import { ContactStep } from './ContactStep';
 import { ContextStep } from './ContextStep';
 import { DeepStep } from './DeepStep';
 import { FichaStep } from './FichaStep';
@@ -18,6 +19,7 @@ const CONTEXT_TITLES: Record<string, string> = {
 
 function title(step: Step, pains: number): { eyebrow?: string; heading: string } {
   switch (step.kind) {
+    case 'contact': return { heading: 'Tus datos' };
     case 'context': return { heading: CONTEXT_TITLES[step.id] };
     case 'ranking': return { heading: RANKING.text };
     case 'closing': return { heading: 'Cierre (opcional)' };
@@ -68,6 +70,9 @@ export function StepScreen({ survey }: { survey: ReturnType<typeof useSurvey> })
         <main className={`step enter enter--${survey.direction}`} key={step.id}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 ref={heading} tabIndex={-1}>{text}</h1>
+          {step.kind === 'contact' && (
+            <ContactStep answers={answers} errors={errors} update={update} />
+          )}
           {step.kind === 'context' && (
             <ContextStep questionIds={step.questionIds} answers={answers} errors={errors} update={update} />
           )}
