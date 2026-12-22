@@ -17,12 +17,16 @@ const CONTEXT_TITLES: Record<string, string> = {
   'context-3': 'Tu experiencia y tu rol',
 };
 
-function title(step: Step, pains: number): { eyebrow?: string; heading: string } {
+function title(step: Step, pains: number): { eyebrow?: string; heading: string; subtitle?: string } {
   switch (step.kind) {
     case 'contact': return { heading: 'Tus datos' };
     case 'context': return { heading: CONTEXT_TITLES[step.id] };
     case 'ranking': return { heading: RANKING.text };
-    case 'closing': return { heading: 'Cierre (opcional)' };
+    case 'closing':
+      return {
+        heading: 'Cierre',
+        subtitle: 'Opcional. Puedes enviar sin responder.',
+      };
     default: return {
       eyebrow: `Dolor ${step.rank} de ${pains} · ${PAIN_BY_CODE[step.code].label}`,
       heading: step.kind === 'deep' ? 'Qué está pasando' : 'Qué has hecho y cuánto te frena',
@@ -37,7 +41,7 @@ export function StepScreen({ survey }: { survey: ReturnType<typeof useSurvey> })
   const last = step.kind === 'closing';
   const form = useRef<HTMLFormElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const { eyebrow, heading: text } = title(step, steps.filter((s) => s.kind === 'deep').length);
+  const { eyebrow, heading: text, subtitle } = title(step, steps.filter((s) => s.kind === 'deep').length);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -70,6 +74,7 @@ export function StepScreen({ survey }: { survey: ReturnType<typeof useSurvey> })
         <main className={`step enter enter--${survey.direction}`} key={step.id}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 ref={heading} tabIndex={-1}>{text}</h1>
+          {subtitle && <p className="help">{subtitle}</p>}
           {step.kind === 'contact' && (
             <ContactStep answers={answers} errors={errors} update={update} />
           )}

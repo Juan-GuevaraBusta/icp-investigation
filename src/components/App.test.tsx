@@ -89,7 +89,19 @@ describe('flujo completo', () => {
     expect(screen.getByText(/Dolor 2 de 3 · Todo pasa por mí/)).toBeTruthy();
     pain('D08');
     pain('D09');
-    expect(heading()).toBe('Cierre (opcional)');
+    expect(heading()).toBe('Cierre');
+  });
+
+  it('envía el cierre sin responder C1 con c1 undefined', async () => {
+    render(<App />);
+    context('b4_validacion');
+    click(/Ninguno actualmente/);
+    next();
+    expect(heading()).toBe('Cierre');
+    expect(screen.getByText(/Opcional\. Puedes enviar sin responder\./)).toBeTruthy();
+    click('Enviar respuestas');
+    await screen.findByText(/quedó enviado/);
+    expect(send.mock.calls[0][0].c1).toBeUndefined();
   });
 
   it('D12 excluye el resto y salta al cierre; el error permite reintentar', async () => {
@@ -100,7 +112,7 @@ describe('flujo completo', () => {
     click(/Ninguno actualmente/);
     expect(screen.getByRole('button', { name: /Todo pasa por mí/ }).getAttribute('aria-pressed')).toBe('false');
     next();
-    expect(heading()).toBe('Cierre (opcional)');
+    expect(heading()).toBe('Cierre');
     click('Enviar respuestas');
     await screen.findByText('Fallo de red.');
     click('Reintentar');
